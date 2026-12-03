@@ -1,146 +1,234 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SAJILO NEPAL helps people find clear, practical next steps for everyday problems in Nepal.">
-  <title>SAJILO NEPAL | Every Problem Has a Next Step</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAJILO NEPAL — Every problem has a next step</title>
+<meta name="description" content="SAJILO NEPAL turns everyday problems into clear, practical action plans. English and Nepali. Independent guidance project for Koshi Province, Nepal.">
+<meta name="theme-color" content="#0a1628">
+<meta property="og:title" content="SAJILO NEPAL">
+<meta property="og:description" content="Every problem has a next step.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="navbar">
-    <a href="#" class="logo">
-      <span class="logo-icon">S</span>
-      SAJILO <span>NEPAL</span>
+<header class="site-header" id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo" aria-label="SAJILO NEPAL">
+      <span class="logo-mark" aria-hidden="true">S</span>
+      <span class="logo-text">SAJILO <b>NEPAL</b></span>
     </a>
-    <button class="language" id="languageBtn">नेपाली</button>
-  </header>
+    <nav id="primaryNav" class="nav" aria-label="Main">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#services" data-i18n="nav_services">Explore services</a>
+      <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" id="langToggle" type="button" aria-label="Switch language">नेपाली</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <span class="tag">YOUR EVERYDAY HELP PLATFORM</span>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill reveal" data-i18n="hero_pill">Koshi Province · Independent guidance project</span>
+        <h1 class="hero-title"><span data-i18n="hero_title">Every problem has a next step.</span></h1>
+        <p class="hero-sub" data-i18n="hero_sub">Tell us what you're facing. Discover clear guidance, useful information and practical steps to move forward.</p>
 
-      <h1 id="heroTitle">
-        Every problem has a <span>next step.</span>
-      </h1>
-
-      <p id="heroText">
-        Tell us what you need help with. We'll guide you
-        towards practical steps, useful documents and
-        the right place to get help.
-      </p>
-
-      <div class="problem-box">
-        <label for="problemInput">WHAT DO YOU NEED HELP WITH?</label>
-
-        <textarea
-          id="problemInput"
-          placeholder="Describe your problem here..."
-          rows="3"
-        ></textarea>
-
-        <button class="primary-btn" id="findHelp">
-          Find my next step →
-        </button>
-      </div>
-
-      <p class="privacy-note">
-        Simple guidance. Clear next steps. No unnecessary registration.
-      </p>
-    </section>
-
-    <section class="categories">
-      <div class="section-heading">
-        <span class="tag">EXPLORE HELP</span>
-        <h2>What can we help you with?</h2>
-        <p>Select a category to explore available guidance.</p>
-      </div>
-
-      <div class="category-grid">
-        <button class="category-card" data-category="education">
-          <span>📚</span>
-          <strong>Education</strong>
-          <small>Scholarships and studies</small>
-        </button>
-
-        <button class="category-card" data-category="government">
-          <span>🏛️</span>
-          <strong>Government</strong>
-          <small>Documents and services</small>
-        </button>
-
-        <button class="category-card" data-category="agriculture">
-          <span>🌾</span>
-          <strong>Agriculture</strong>
-          <small>Farmer support</small>
-        </button>
-
-        <button class="category-card" data-category="healthcare">
-          <span>🏥</span>
-          <strong>Healthcare</strong>
-          <small>Finding health services</small>
-        </button>
-
-        <button class="category-card" data-category="employment">
-          <span>💼</span>
-          <strong>Employment</strong>
-          <small>Jobs and opportunities</small>
-        </button>
-
-        <button class="category-card" data-category="daily">
-          <span>💧</span>
-          <strong>Daily Life</strong>
-          <small>Local community problems</small>
-        </button>
-      </div>
-    </section>
-
-    <section class="how-section">
-      <span class="tag">HOW SAJILO WORKS</span>
-      <h2>From problem to action.</h2>
-
-      <div class="steps">
-        <div class="step">
-          <span>01</span>
-          <div>
-            <h3>Tell us your problem</h3>
-            <p>Explain what you need in simple words.</p>
+        <form id="problemForm" class="problem-box" novalidate>
+          <label for="problemInput" class="sr-only" data-i18n="input_label">Describe your problem</label>
+          <textarea id="problemInput" rows="3" maxlength="300" autocomplete="off"
+            data-i18n-placeholder="input_ph" placeholder="Example: I need birth registration for my baby"></textarea>
+          <p class="field-error" id="inputError" role="alert" hidden></p>
+          <div class="problem-actions">
+            <button class="btn btn-primary" id="findBtn" type="submit">
+              <span class="btn-label" data-i18n="find_btn">Find my next step</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <button class="btn btn-ghost" id="clearBtn" type="button" data-i18n="clear_btn">Clear</button>
           </div>
-        </div>
+        </form>
 
-        <div class="step">
-          <span>02</span>
-          <div>
-            <h3>Get your action plan</h3>
-            <p>Follow relevant steps and document checklists.</p>
-          </div>
+        <div class="suggest-row" id="suggestions" aria-label="Examples">
+          <span class="suggest-label" data-i18n="try_label">Try:</span>
+          <button type="button" class="chip" data-example="ex_birth" data-i18n="ex_birth">I need birth registration</button>
+          <button type="button" class="chip" data-example="ex_scholar" data-i18n="ex_scholar">I want a scholarship</button>
+          <button type="button" class="chip" data-example="ex_farm" data-i18n="ex_farm">Farming subsidy information</button>
+          <button type="button" class="chip" data-example="ex_road" data-i18n="ex_road">Road problem in my ward</button>
         </div>
+        <div id="liveSuggest" class="live-suggest" aria-live="polite"></div>
+        <div id="historyRow" class="history-row" hidden></div>
 
-        <div class="step">
-          <span>03</span>
-          <div>
-            <h3>Take the next step</h3>
-            <p>Find relevant offices and official information.</p>
-          </div>
-        </div>
+        <p class="privacy-note"><span aria-hidden="true">🔒</span> <span data-i18n="hero_privacy">Your text stays in your browser. Please do not type citizenship numbers, passwords or other private details.</span></p>
       </div>
-    </section>
 
-    <section class="notice">
-      <strong>Our promise</strong>
-      <p>We aim to make public information easier to understand.
-      Always check official sources before making important decisions.</p>
-    </section>
-  </main>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float-card fc1"><span>📄</span><b data-i18n="fc1">Documents</b></div>
+        <div class="float-card fc2"><span>🏛️</span><b data-i18n="fc2">Right office</b></div>
+        <div class="float-card fc3"><span>✅</span><b data-i18n="fc3">Next step</b></div>
+        <div class="ring ring1"></div><div class="ring ring2"></div>
+        <div class="core"><span>S</span></div>
+      </div>
+    </div>
+  </section>
 
-  <footer>
-    <a href="#" class="logo">SAJILO <span>NEPAL</span></a>
-    <p>Every problem has a next step.</p>
-    <small>© 2026 SAJILO NEPAL. An independent public-help project.</small>
-  </footer>
+  <!-- WORKFLOW -->
+  <section class="section workflow" id="workflowSection" hidden aria-labelledby="wfHeading">
+    <div class="container">
+      <h2 id="wfHeading" class="sr-only" data-i18n="wf_heading">Your guided workflow</h2>
+      <div class="wf-card" id="workflowRoot" aria-live="polite"></div>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- CATEGORIES -->
+  <section class="section" id="services">
+    <div class="container">
+      <header class="section-head reveal">
+        <h2 data-i18n="cat_title">What do you need help with?</h2>
+        <p data-i18n="cat_sub">Choose an area to start a guided workflow.</p>
+      </header>
+      <div class="card-grid" id="categoryGrid">
+        <button class="cat-card reveal" type="button" data-category="birth"><span class="cat-icon" aria-hidden="true">👶</span><h3 data-i18n="c_birth">Birth registration</h3><p data-i18n="c_birth_d">Register a birth and know what to ask for.</p></button>
+        <button class="cat-card reveal" type="button" data-category="education"><span class="cat-icon" aria-hidden="true">🎓</span><h3 data-i18n="c_education">Education and scholarships</h3><p data-i18n="c_education_d">Scholarships, admission and study support.</p></button>
+        <button class="cat-card reveal" type="button" data-category="agriculture"><span class="cat-icon" aria-hidden="true">🌾</span><h3 data-i18n="c_agriculture">Agriculture and farming</h3><p data-i18n="c_agriculture_d">Subsidies, training and technical advice.</p></button>
+        <button class="cat-card reveal" type="button" data-category="health"><span class="cat-icon" aria-hidden="true">🩺</span><h3 data-i18n="c_health">Healthcare</h3><p data-i18n="c_health_d">Facilities, insurance and public services.</p></button>
+        <button class="cat-card reveal" type="button" data-category="local"><span class="cat-icon" aria-hidden="true">🏘️</span><h3 data-i18n="c_local">Local government and community</h3><p data-i18n="c_local_d">Roads, water, drainage and waste.</p></button>
+        <button class="cat-card reveal" type="button" data-category="employment"><span class="cat-icon" aria-hidden="true">💼</span><h3 data-i18n="c_employment">Employment and skills</h3><p data-i18n="c_employment_d">Jobs, training and small business.</p></button>
+        <button class="cat-card reveal" type="button" data-category="social"><span class="cat-icon" aria-hidden="true">🤝</span><h3 data-i18n="c_social">Social support</h3><p data-i18n="c_social_d">Allowances and community support.</p></button>
+        <button class="cat-card reveal" type="button" data-category="public"><span class="cat-icon" aria-hidden="true">🏛️</span><h3 data-i18n="c_public">Public services</h3><p data-i18n="c_public_d">Find the office that handles your request.</p></button>
+        <button class="cat-card reveal" type="button" data-category="other"><span class="cat-icon" aria-hidden="true">💡</span><h3 data-i18n="c_other">Other everyday problems</h3><p data-i18n="c_other_d">Not sure? Start here for general guidance.</p></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section alt" id="how">
+    <div class="container">
+      <header class="section-head reveal">
+        <h2 data-i18n="how_title">How it works</h2>
+        <p data-i18n="how_sub">Three simple stages from confusion to clarity.</p>
+      </header>
+      <ol class="steps-grid">
+        <li class="step-card reveal"><span class="step-num">1</span><h3 data-i18n="how1_t">Describe your problem</h3><p data-i18n="how1_d">Write it in English, Nepali or both, or pick a category.</p></li>
+        <li class="step-card reveal"><span class="step-num">2</span><h3 data-i18n="how2_t">Answer relevant questions</h3><p data-i18n="how2_d">Questions change based on your earlier answers.</p></li>
+        <li class="step-card reveal"><span class="step-num">3</span><h3 data-i18n="how3_t">Follow your action plan</h3><p data-i18n="how3_d">Get steps, a document checklist and who to ask.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY + FEATURED -->
+  <section class="section" id="why">
+    <div class="container">
+      <header class="section-head reveal">
+        <h2 data-i18n="why_title">Why SAJILO NEPAL</h2>
+        <p data-i18n="why_sub">A structured Problem-to-Action Engine, not another chatbot.</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal"><h3 data-i18n="why1_t">Structured, not guessed</h3><p data-i18n="why1_d">Rule-based keyword matching and guided questions. If unsure, we ask you to choose.</p></article>
+        <article class="feature reveal"><h3 data-i18n="why2_t">Personalized plans</h3><p data-i18n="why2_d">Your answers change the steps, documents and warnings you see.</p></article>
+        <article class="feature reveal"><h3 data-i18n="why3_t">Bilingual</h3><p data-i18n="why3_d">Switch between English and Nepali at any time without losing progress.</p></article>
+        <article class="feature reveal"><h3 data-i18n="why4_t">Transparent</h3><p data-i18n="why4_d">Every plan shows what is general guidance and what still needs official verification.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="section alt" id="privacy">
+    <div class="container narrow">
+      <header class="section-head reveal">
+        <h2 data-i18n="priv_title">How we protect your privacy</h2>
+      </header>
+      <ul class="check-list reveal">
+        <li data-i18n="priv1">No account, no tracking, no server storing your problem text.</li>
+        <li data-i18n="priv2">We never ask for citizenship numbers, passwords or sensitive documents.</li>
+        <li data-i18n="priv3">Only non-sensitive checklist progress is saved on your own device.</li>
+        <li data-i18n="priv4">We do not submit applications to any government office.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <header class="section-head reveal"><h2 data-i18n="faq_title">Frequently asked questions</h2></header>
+      <details class="faq reveal"><summary data-i18n="faq1_q">Is SAJILO NEPAL a government service?</summary><p data-i18n="faq1_a">No. It is an independent guidance project. Always confirm requirements with the relevant office.</p></details>
+      <details class="faq reveal"><summary data-i18n="faq2_q">Is this artificial intelligence?</summary><p data-i18n="faq2_a">No. It uses keyword matching and structured questions. We do not claim it is AI.</p></details>
+      <details class="faq reveal"><summary data-i18n="faq3_q">Are the document lists official?</summary><p data-i18n="faq3_a">No. They are general suggestions of what to ask about. Official requirements may differ.</p></details>
+      <details class="faq reveal"><summary data-i18n="faq4_q">What happens to my data?</summary><p data-i18n="faq4_a">Your text is processed in your browser. Only checklist ticks are saved locally on your device.</p></details>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt" id="about">
+    <div class="container narrow">
+      <header class="section-head reveal"><h2 data-i18n="about_title">About the project</h2></header>
+      <p class="reveal" data-i18n="about_p1">SAJILO NEPAL helps people understand their next step when facing everyday problems. We are starting with Koshi Province and plan to grow toward all seven provinces.</p>
+      <p class="reveal" data-i18n="about_p2">This version is a static prototype. Verified office directories and official sources will be added only after they are checked.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container narrow">
+      <header class="section-head reveal">
+        <h2 data-i18n="contact_title">Contact and feedback</h2>
+        <p data-i18n="contact_sub">Found a mistake or have an idea? This opens a public GitHub issue on the project page.</p>
+      </header>
+      <form id="feedbackForm" class="feedback" novalidate>
+        <label for="fbType" data-i18n="fb_type">Type</label>
+        <select id="fbType">
+          <option value="idea" data-i18n="fb_idea">Idea</option>
+          <option value="error" data-i18n="fb_error">Wrong information</option>
+          <option value="bug" data-i18n="fb_bug">Website problem</option>
+        </select>
+        <label for="fbText" data-i18n="fb_text">Your message (do not include private details)</label>
+        <textarea id="fbText" rows="4" maxlength="800"></textarea>
+        <p class="field-error" id="fbError" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit" data-i18n="fb_send">Open feedback on GitHub</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="logo-text">SAJILO <b>NEPAL</b></p>
+      <p class="muted" data-i18n="footer_tag">Every problem has a next step.</p>
+    </div>
+    <p class="muted" data-i18n="footer_disc">Independent guidance project. Not a government authority. Information is general and must be confirmed with the relevant office. In a medical emergency, seek immediate help.</p>
+    <p class="muted"><a href="https://github.com/ninjaa583-ctrl/sajilo-nepal" target="_blank" rel="noopener noreferrer">GitHub</a> · <span data-i18n="footer_ver">Version 4.0 prototype</span></p>
+  </div>
+</footer>
+
+<!-- Confirm dialog -->
+<dialog id="confirmDialog" aria-labelledby="dlgTitle">
+  <form method="dialog" class="dlg">
+    <h3 id="dlgTitle" data-i18n="dlg_title">Start over?</h3>
+    <p id="dlgText" data-i18n="dlg_text">Your current answers and checklist will be cleared.</p>
+    <div class="dlg-actions">
+      <button class="btn btn-ghost" value="cancel" id="dlgCancel" data-i18n="dlg_cancel">Cancel</button>
+      <button class="btn btn-danger" value="ok" id="dlgOk" data-i18n="dlg_ok">Yes, start over</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Please enable JavaScript to use SAJILO NEPAL.</p></noscript>
+<script src="script.js" defer></script>
 </body>
-</html>
+        </html>
